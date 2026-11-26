@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5">
-  <meta name="description" content="Projetos de Arthur I. Stelzner — PetAlliance, Vitrine GMM e SA: Falaí.">
+  <meta name="description" content="Projeto de Arthur I. Stelzner — AutoVox, oficina mecânica controlada por voz.">
   <meta name="theme-color" content="#000000">
 
   <!-- Aplica o tema salvo antes de qualquer pintura da página -->
@@ -26,7 +26,7 @@
     })();
   </script>
   <meta property="og:title" content="Projetos — Arthur I. Stelzner">
-  <meta property="og:description" content="PetAlliance, Vitrine GMM e SA: Falaí — projetos de Arthur I. Stelzner.">
+  <meta property="og:description" content="AutoVox — oficina mecânica controlada por voz. Projeto de Arthur I. Stelzner.">
   <meta property="og:type" content="website">
   <title>Projetos — Arthur I. Stelzner</title>
 
@@ -121,54 +121,22 @@
       <div class="projects-panel-container">
         <header class="projects-panel-head">
           <h2 class="projects-panel-title" id="projetos-titulo">Projetos</h2>
-          <p class="projects-panel-kicker">Selecionados — 2025</p>
+          <p class="projects-panel-kicker">Selecionado — 2026</p>
         </header>
 
         <ul class="project-list">
           <li class="project-item">
-            <a class="project-card" href="https://github.com/ThurStelzner/PetAlliance" target="_blank" rel="noopener" data-project="petalliance">
+            <a class="project-card" href="https://github.com/ThurStelzner/autovox" target="_blank" rel="noopener" data-project="autovox">
               <span class="project-card-index" aria-hidden="true">01</span>
               <span class="project-card-main">
-                <span class="project-card-name">Pet<br>Alliance</span>
-                <span class="project-card-desc">Aplicativo para criadores de animais, com informações, cuidados e acompanhamento em um só lugar.</span>
+                <span class="project-card-name">Auto<br>Vox</span>
+                <span class="project-card-desc">A oficina mecânica que trabalha com você: diga o que precisa e o sistema organiza as ordens de serviço e o pátio em tempo real.</span>
               </span>
               <span class="project-card-meta">
-                <span>Em desenvolvimento</span>
-                <span>2025</span>
-                <span>Aplicativo</span>
-                <span>Python · MySQL</span>
-              </span>
-              <span class="project-card-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li class="project-item">
-            <a class="project-card" href="https://github.com/ThurStelzner/VitrineGMM" target="_blank" rel="noopener" data-project="vitrine">
-              <span class="project-card-index" aria-hidden="true">02</span>
-              <span class="project-card-main">
-                <span class="project-card-name">Vitrine<br>GMM</span>
-                <span class="project-card-desc">Vitrine digital para a GMM Refrigeração, assistência técnica especializada em eletrodomésticos.</span>
-              </span>
-              <span class="project-card-meta">
-                <span>Finalizado</span>
-                <span>2025</span>
-                <span>Site institucional</span>
-                <span>HTML · CSS · JavaScript</span>
-              </span>
-              <span class="project-card-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li class="project-item">
-            <a class="project-card" href="https://github.com/ThurStelzner/FalaiSA" target="_blank" rel="noopener" data-project="falai">
-              <span class="project-card-index" aria-hidden="true">03</span>
-              <span class="project-card-main">
-                <span class="project-card-name">SA:<br>Falaí</span>
-                <span class="project-card-desc">Situação de Aprendizagem do Sesi Senai Sul de Joinville, unindo lógica, banco de dados e web.</span>
-              </span>
-              <span class="project-card-meta">
-                <span>Finalizado</span>
-                <span>2025</span>
-                <span>Projeto acadêmico</span>
-                <span>Python · MySQL · HTML/CSS</span>
+                <span>MVP</span>
+                <span>2026</span>
+                <span>Aplicativo web</span>
+                <span>Node.js · MySQL · IA</span>
               </span>
               <span class="project-card-arrow" aria-hidden="true">↗</span>
             </a>
@@ -203,6 +171,17 @@
             <div><span class="label">Stack</span><span id="case-stack"></span></div>
           </aside>
         </div>
+
+        <div class="case-photos" id="case-photos" hidden></div>
+      </div>
+    </div>
+
+    <div class="dev-modal" id="case-private" hidden role="dialog" aria-modal="true" aria-labelledby="case-private-title">
+      <div class="dev-modal-box">
+        <button class="dev-modal-close" type="button" aria-label="Fechar aviso" data-close-dev-modal>&times;</button>
+        <p class="dev-modal-kicker">Projeto — em desenvolvimento</p>
+        <h3 class="dev-modal-title" id="case-private-title">Ainda não disponível</h3>
+        <p class="dev-modal-text">Este projeto está em desenvolvimento e o repositório é privado, então o código ainda não está disponível publicamente. Em breve ele estará aberto.</p>
       </div>
     </div>
   </section>

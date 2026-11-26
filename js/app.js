@@ -25,6 +25,8 @@
   const caseType = document.getElementById('case-type');
   const caseStack = document.getElementById('case-stack');
   const caseLink = document.getElementById('case-link');
+  const casePrivateNote = document.getElementById('case-private');
+  const casePhotos = document.getElementById('case-photos');
 
   const experienceDetailOverlay = document.getElementById('experiencia-detalhe');
   const experienceKicker = document.getElementById('experiencia-kicker');
@@ -52,35 +54,21 @@
   const originalTitle = document.title;
 
   const projects = {
-    petalliance: {
+    autovox: {
       kicker: 'Projeto — 01',
-      title: 'Pet<br>Alliance',
-      description: 'PetAlliance é um aplicativo criado para ajudar donos de animais a terem boas crias, com segurança e facilidade — reunindo informações, cuidados e acompanhamento em um só lugar.',
-      status: 'Em desenvolvimento',
-      year: '2025',
-      type: 'Aplicativo',
-      stack: 'Python · MySQL',
-      href: 'https://github.com/ThurStelzner/PetAlliance'
-    },
-    vitrine: {
-      kicker: 'Projeto — 02',
-      title: 'Vitrine<br>GMM',
-      description: 'Vitrine digital para a GMM Refrigeração, assistência técnica especializada em eletrodomésticos, ar-condicionado, refrigeradores, freezers e fogões.',
-      status: 'Finalizado',
-      year: '2025',
-      type: 'Site institucional',
-      stack: 'HTML · CSS · JavaScript',
-      href: 'https://github.com/ThurStelzner/VitrineGMM'
-    },
-    falai: {
-      kicker: 'Projeto — 03',
-      title: 'SA:<br>Falaí',
-      description: 'Situação de Aprendizagem 2025 do Sesi Senai Sul de Joinville — um projeto desenvolvido em equipe para colocar em prática lógica, banco de dados e desenvolvimento web.',
-      status: 'Finalizado',
-      year: '2025',
-      type: 'Projeto acadêmico',
-      stack: 'Python · MySQL · HTML/CSS',
-      href: 'https://github.com/ThurStelzner/FalaiSA'
+      title: 'Auto<br>Vox',
+      description: 'AutoVox é a oficina mecânica que trabalha com você. Em vez de planilhas e papel, basta falar: o sistema entende o pedido, organiza as ordens de serviço e mantém o pátio atualizado em tempo real, avisando o cliente assim que o carro fica pronto. Mais tempo com a mão na massa, menos tempo no computador — pensado para a correria de quem vive a rotina da oficina.',
+      status: 'MVP',
+      year: '2026',
+      type: 'Aplicativo web',
+      stack: 'Node.js · Express · MySQL · Tailwind · IA',
+      href: 'https://github.com/ThurStelzner/autovox',
+      private: true,
+      photos: [
+        { src: 'assets/images/autovox-1.png', alt: 'Painel do pátio do AutoVox com as ordens de serviço em tempo real' },
+        { src: 'assets/images/autovox-2.png', alt: 'Assistente de voz do AutoVox interpretando o pedido do mecânico' },
+        { src: 'assets/images/autovox-3.png', alt: 'Modo TV do AutoVox exibindo o status do pátio para toda a oficina' }
+      ]
     }
   };
 
@@ -372,6 +360,8 @@
   function closeOverlay({ restoreFocus = true } = {}) {
     if (!overlayCurrent) return;
 
+    closeDevModal();
+
     const overlay = overlayCurrent;
     const returnTo = overlayReturn;
     const focusTarget = overlayLastFocus;
@@ -562,6 +552,12 @@
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
 
+    if (casePrivateNote && !casePrivateNote.hidden) {
+      closeDevModal();
+      if (caseLink) caseLink.focus({ preventScroll: true });
+      return;
+    }
+
     if (overlayCurrent) {
       closeOverlay();
     } else if (mobileNav && body.classList.contains('mobileNavOpen')) {
@@ -575,6 +571,7 @@
   /* ------------------------------------------------------------------ */
 
   function fillCaseStudy(project) {
+    caseCurrentProject = project;
     caseKicker.textContent = project.kicker;
     caseTitle.innerHTML = project.title;
     caseDescription.textContent = project.description;
@@ -586,6 +583,58 @@
     caseLink.setAttribute('aria-label', `Ver ${project.title.replace('<br>', ' ')} no GitHub`);
     caseDocumentTitle = `${project.title.replace('<br>', ' ')} — Arthur I. Stelzner`;
     document.title = caseDocumentTitle;
+
+    if (casePhotos) {
+      casePhotos.textContent = '';
+      const photos = project.photos || [];
+
+      if (photos.length) {
+        casePhotos.appendChild(createCarousel(photos, { variant: 'wide' }));
+        casePhotos.hidden = false;
+      } else {
+        casePhotos.hidden = true;
+      }
+    }
+
+    closeDevModal();
+  }
+
+  /* Repositórios privados: o botão "Ver no GitHub" continua visível, mas em
+     vez de abrir um link que não existe, mostra um aviso de que o projeto
+     segue em desenvolvimento. */
+  let caseCurrentProject = null;
+
+  function openDevModal() {
+    if (!casePrivateNote) return;
+    casePrivateNote.hidden = false;
+    casePrivateNote.classList.add('is-open');
+
+    const closeButton = casePrivateNote.querySelector('[data-close-dev-modal]');
+    if (closeButton) closeButton.focus({ preventScroll: true });
+  }
+
+  function closeDevModal() {
+    if (!casePrivateNote) return;
+    casePrivateNote.classList.remove('is-open');
+    casePrivateNote.hidden = true;
+  }
+
+  if (caseLink) {
+    caseLink.addEventListener('click', (event) => {
+      if (!caseCurrentProject || !caseCurrentProject.private) return;
+      event.preventDefault();
+      openDevModal();
+    });
+  }
+
+  if (casePrivateNote) {
+    casePrivateNote.addEventListener('click', (event) => {
+      if (event.target === casePrivateNote) closeDevModal();
+    });
+
+    casePrivateNote.querySelectorAll('[data-close-dev-modal]').forEach((button) => {
+      button.addEventListener('click', closeDevModal);
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -650,12 +699,13 @@
     return slide;
   }
 
-  function createCarousel(photos) {
+  function createCarousel(photos, options = {}) {
     const total = photos.length;
     const multiple = total > 1;
 
     const figure = document.createElement('figure');
     figure.className = 'experience-carousel';
+    if (options.variant) figure.classList.add(`experience-carousel--${options.variant}`);
 
     const viewport = document.createElement('div');
     viewport.className = 'carousel-viewport';

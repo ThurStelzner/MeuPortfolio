@@ -1848,6 +1848,11 @@ html.night-mode .about .info a:hover {
   margin: 0;
 }
 
+/* Variante panorâmica (16:9), usada nos prints do projeto AutoVox. */
+.experience-carousel--wide .carousel-viewport {
+  aspect-ratio: 16 / 9;
+}
+
 /* Moldura quadrada: todas as fotos entram no mesmo formato (recorte central). */
 .carousel-viewport {
   position: relative;
@@ -2108,6 +2113,107 @@ html.night-mode .about .info a:hover {
 .case-meta > div > span:last-child {
   font-size: 14px;
   line-height: 1.4;
+}
+
+/* Prints do projeto: carrossel panorâmico abaixo do resumo. */
+.case-photos {
+  margin-top: 6vh;
+}
+
+.case-photos[hidden] {
+  display: none;
+}
+
+/* Projetos privados: o aviso "em desenvolvimento" abre em modal. */
+.arrow-link[hidden] {
+  display: none;
+}
+
+.dev-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, .62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: devModalFade .3s var(--ease-out);
+}
+
+.dev-modal[hidden] {
+  display: none;
+}
+
+.dev-modal-box {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 40px 32px 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--bg);
+  text-align: center;
+  animation: devModalPop .35s var(--ease-out);
+}
+
+.dev-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ui);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .25s var(--ease-out), color .25s var(--ease-out);
+}
+
+.dev-modal-close:hover,
+.dev-modal-close:focus-visible {
+  background: var(--line);
+  color: var(--accent);
+}
+
+.dev-modal-kicker {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.dev-modal-title {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 900;
+  font-stretch: 115%;
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+
+.dev-modal-text {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+@keyframes devModalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes devModalPop {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* ------------------------------- responsivo -------------------------------- */
@@ -2838,6 +2944,10 @@ html.night-mode .about .info a:hover {
 
   .case-meta > div > span:last-child {
     font-size: 13px;
+  }
+
+  .case-photos {
+    margin-top: 32px;
   }
 
   .aboutShow .logo,
