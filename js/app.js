@@ -80,7 +80,11 @@
       stack: 'Python · Typer · Rich · asyncio · React · Vite',
       href: 'https://github.com/ThurStelzner/PublicEye',
       private: false,
-      photos: []
+      photos: [
+        { src: 'assets/images/publiceye-1.png', alt: 'Tela de abertura do PublicEye com a identidade visual e o olho formado por partículas' },
+        { src: 'assets/images/publiceye-2.png', alt: 'Terminal do PublicEye com o menu das funcionalidades disponíveis' },
+        { src: 'assets/images/publiceye-3.png', alt: 'Consulta real de IP no PublicEye com ASN, geolocalização e operadora' }
+      ]
     }
   };
 
