@@ -69,6 +69,18 @@
         { src: 'assets/images/autovox-2.png', alt: 'Assistente de voz do AutoVox interpretando o pedido do mecânico' },
         { src: 'assets/images/autovox-3.png', alt: 'Modo TV do AutoVox exibindo o status do pátio para toda a oficina' }
       ]
+    },
+    publiceye: {
+      kicker: 'Projeto — 02',
+      title: 'Public<br>Eye',
+      description: 'PublicEye é uma ferramenta de OSINT feita para investigar o que está publicamente disponível — e só isso. Cada fonte é uma API oficial ou um dado aberto: domínios e DNS, IPs, CEPs, CNPJs, Tabela FIPE, clima, criptomoedas e dados do Congresso. Tudo com rate limit, cache em disco e relatórios reprodutíveis, em uma CLI e uma interface web com terminal integrado. Transparência e uso responsável desde a primeira linha.',
+      status: 'MVP',
+      year: '2026',
+      type: 'CLI + aplicativo web',
+      stack: 'Python · Typer · Rich · asyncio · React · Vite',
+      href: 'https://github.com/ThurStelzner/PublicEye',
+      private: false,
+      photos: []
     }
   };
 
