@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5">
-  <meta name="description" content="Projetos de Arthur I. Stelzner — AutoVox, oficina mecânica controlada por voz, e PublicEye, ferramenta de OSINT ético.">
+  <meta name="description" content="Projetos de Arthur I. Stelzner: AutoVox, oficina mecânica controlada por voz; PublicEye, ferramenta de OSINT ético; e Spacefy, reserva de salas de coworking sem conflito.">
   <meta name="theme-color" content="#000000">
 
   <!-- Aplica o tema salvo antes de qualquer pintura da página -->
@@ -25,10 +25,10 @@
       } catch (error) {}
     })();
   </script>
-  <meta property="og:title" content="Projetos — Arthur I. Stelzner">
-  <meta property="og:description" content="AutoVox — oficina mecânica controlada por voz. PublicEye — OSINT ético. Projetos de Arthur I. Stelzner.">
+  <meta property="og:title" content="Projetos - Arthur I. Stelzner">
+  <meta property="og:description" content="AutoVox, oficina mecânica controlada por voz. PublicEye, OSINT ético. Spacefy, reservas de salas de coworking sem conflito. Projetos de Arthur I. Stelzner.">
   <meta property="og:type" content="website">
-  <title>Projetos — Arthur I. Stelzner</title>
+  <title>Projetos - Arthur I. Stelzner</title>
 
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,7 +60,7 @@
 
   <!-- O cabeçalho não aparece nas páginas separadas: inert o mantém fora do foco e da leitura de tela. -->
   <header class="ui" inert>
-    <a class="logo" href="index.html" aria-label="Arthur I. Stelzner — início">
+    <a class="logo" href="index.html" aria-label="Arthur I. Stelzner - início">
       <span class="slideUp"><span>Arthur</span></span>
       <span class="slideUp"><span>I.</span></span>
       <span class="slideUp"><span>Stelzner</span></span>
@@ -121,7 +121,7 @@
       <div class="projects-panel-container">
         <header class="projects-panel-head">
           <h2 class="projects-panel-title" id="projetos-titulo">Projetos</h2>
-          <p class="projects-panel-kicker">Selecionado — 2026</p>
+          <p class="projects-panel-kicker">Selecionado · 2026</p>
         </header>
 
         <ul class="project-list">
@@ -146,13 +146,29 @@
               <span class="project-card-index" aria-hidden="true">02</span>
               <span class="project-card-main">
                 <span class="project-card-name">Public<br>Eye</span>
-                <span class="project-card-desc">OSINT ético e transparente: cruza dados públicos de domínios, IPs, CEPs, CNPJs e muito mais — em uma CLI e uma interface web com terminal integrado.</span>
+                <span class="project-card-desc">OSINT ético e transparente: cruza dados públicos de domínios, IPs, CEPs, CNPJs e muito mais, em uma CLI e uma interface web com terminal integrado.</span>
               </span>
               <span class="project-card-meta">
                 <span>MVP</span>
                 <span>2026</span>
                 <span>CLI + aplicativo web</span>
                 <span>Python · React · APIs públicas</span>
+              </span>
+              <span class="project-card-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="project-item">
+            <a class="project-card" href="https://github.com/ThurStelzner/SpaceFy" target="_blank" rel="noopener" data-project="spacefy">
+              <span class="project-card-index" aria-hidden="true">03</span>
+              <span class="project-card-main">
+                <span class="project-card-name">Space<br>fy</span>
+                <span class="project-card-desc">Reserva de salas de coworking sem conflito: o cliente escolhe o espaço, vê os horários livres e confirma em três passos, com painel do dia para a recepção.</span>
+              </span>
+              <span class="project-card-meta">
+                <span>MVP</span>
+                <span>2026</span>
+                <span>Aplicativo web</span>
+                <span>Laravel · PHP · MySQL · Tailwind</span>
               </span>
               <span class="project-card-arrow" aria-hidden="true">↗</span>
             </a>
@@ -170,7 +186,7 @@
     <div class="overlay-scroll">
       <div class="case-container">
         <div class="case-head">
-          <p class="case-kicker" id="case-kicker">Projeto — 01</p>
+          <p class="case-kicker" id="case-kicker">Projeto 01</p>
           <h2 class="case-title" id="case-title"></h2>
         </div>
 
@@ -195,7 +211,7 @@
     <div class="dev-modal" id="case-private" hidden role="dialog" aria-modal="true" aria-labelledby="case-private-title">
       <div class="dev-modal-box">
         <button class="dev-modal-close" type="button" aria-label="Fechar aviso" data-close-dev-modal>&times;</button>
-        <p class="dev-modal-kicker">Projeto — em desenvolvimento</p>
+        <p class="dev-modal-kicker">Projeto em desenvolvimento</p>
         <h3 class="dev-modal-title" id="case-private-title">Ainda não disponível</h3>
         <p class="dev-modal-text">Este projeto está em desenvolvimento e o repositório é privado, então o código ainda não está disponível publicamente. Em breve ele estará aberto.</p>
       </div>

@@ -55,9 +55,9 @@
 
   const projects = {
     autovox: {
-      kicker: 'Projeto — 01',
+      kicker: 'Projeto 01',
       title: 'Auto<br>Vox',
-      description: 'AutoVox é a oficina mecânica que trabalha com você. Em vez de planilhas e papel, basta falar: o sistema entende o pedido, organiza as ordens de serviço e mantém o pátio atualizado em tempo real, avisando o cliente assim que o carro fica pronto. Mais tempo com a mão na massa, menos tempo no computador — pensado para a correria de quem vive a rotina da oficina.',
+      description: 'AutoVox é a oficina mecânica que trabalha com você. Em vez de planilhas e papel, basta falar: o sistema entende o pedido, organiza as ordens de serviço e mantém o pátio atualizado em tempo real, avisando o cliente assim que o carro fica pronto. Mais tempo com a mão na massa, menos tempo no computador, pensado para a correria de quem vive a rotina da oficina.',
       status: 'MVP',
       year: '2026',
       type: 'Aplicativo web',
@@ -71,9 +71,9 @@
       ]
     },
     publiceye: {
-      kicker: 'Projeto — 02',
+      kicker: 'Projeto 02',
       title: 'Public<br>Eye',
-      description: 'PublicEye é uma ferramenta de OSINT feita para investigar o que está publicamente disponível — e só isso. Cada fonte é uma API oficial ou um dado aberto: domínios e DNS, IPs, CEPs, CNPJs, Tabela FIPE, clima, criptomoedas e dados do Congresso. Tudo com rate limit, cache em disco e relatórios reprodutíveis, em uma CLI e uma interface web com terminal integrado. Transparência e uso responsável desde a primeira linha.',
+      description: 'PublicEye é uma ferramenta de OSINT feita para investigar o que está publicamente disponível, e só isso. Cada fonte é uma API oficial ou um dado aberto: domínios e DNS, IPs, CEPs, CNPJs, Tabela FIPE, clima, criptomoedas e dados do Congresso. Tudo com rate limit, cache em disco e relatórios reprodutíveis, em uma CLI e uma interface web com terminal integrado. Transparência e uso responsável desde a primeira linha.',
       status: 'MVP',
       year: '2026',
       type: 'CLI + aplicativo web',
@@ -84,6 +84,24 @@
         { src: 'assets/images/publiceye-1.png', alt: 'Tela de abertura do PublicEye com a identidade visual e o olho formado por partículas' },
         { src: 'assets/images/publiceye-2.png', alt: 'Terminal do PublicEye com o menu das funcionalidades disponíveis' },
         { src: 'assets/images/publiceye-3.png', alt: 'Consulta real de IP no PublicEye com ASN, geolocalização e operadora' }
+      ]
+    },
+    spacefy: {
+      kicker: 'Projeto 03',
+      title: 'Space<br>fy',
+      description: 'Spacefy é um sistema de reservas para espaços compartilhados, como salões, estúdios e salas de reunião. O cliente escolhe o espaço, vê os horários livres e confirma em três passos; uma transação no banco com lock bloqueia qualquer sobreposição de horários, então reserva duplicada é impossível. A recepção acompanha o dia inteiro em um painel único, e o admin cuida do catálogo e das fotos dos espaços.',
+      status: 'MVP',
+      year: '2026',
+      type: 'Aplicativo web',
+      stack: 'Laravel 13 · PHP 8.5 · MySQL · Blade · Tailwind CSS · Vite',
+      href: 'https://github.com/ThurStelzner/SpaceFy',
+      private: false,
+      photos: [
+        { src: 'assets/images/spacefy-1.png', alt: 'Vitrine do Spacefy com os espaços disponíveis para reserva por hora' },
+        { src: 'assets/images/spacefy-2.png', alt: 'Calendário de disponibilidade do Spacefy ao lado da galeria do espaço' },
+        { src: 'assets/images/spacefy-3.png', alt: 'Horários livres selecionados e botão de confirmar reserva no Spacefy' },
+        { src: 'assets/images/spacefy-4.png', alt: 'Painel do Dia do Spacefy com reservas em andamento, a seguir e encerradas' },
+        { src: 'assets/images/spacefy-5.png', alt: 'Dashboard do Spacefy com os espaços cadastrados, capacidade, preço e estado' }
       ]
     }
   };
@@ -360,7 +378,7 @@
     } else if (overlay === experienceDetailOverlay) {
       document.title = experienceDocumentTitle || 'Experiências — Arthur I. Stelzner';
     } else if (overlay === projectsOverlay) {
-      document.title = 'Projetos — Arthur I. Stelzner';
+      document.title = 'Projetos - Arthur I. Stelzner';
     } else if (caseDocumentTitle) {
       document.title = caseDocumentTitle;
     }
@@ -597,7 +615,7 @@
     caseStack.textContent = project.stack;
     caseLink.href = project.href;
     caseLink.setAttribute('aria-label', `Ver ${project.title.replace('<br>', ' ')} no GitHub`);
-    caseDocumentTitle = `${project.title.replace('<br>', ' ')} — Arthur I. Stelzner`;
+    caseDocumentTitle = `${project.title.replace('<br>', ' ')} - Arthur I. Stelzner`;
     document.title = caseDocumentTitle;
 
     if (casePhotos) {
