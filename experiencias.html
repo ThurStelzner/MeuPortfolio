@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5">
-  <meta name="description" content="Experiências e reconhecimentos de Arthur I. Stelzner — WorldSkills e JEDI (Join.Valle).">
+  <meta name="author" content="Arthur Iantas Stelzner">
+  <meta name="description" content="Experiências de Arthur I. Stelzner — recomendação do SENAI para o WorldSkills e participação no JEDI (Join.Valle) com o projeto AutoVox.">
   <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://thurstelzner.github.io/MeuPortfolio/experiencias.html">
 
   <!-- Aplica o tema salvo antes de qualquer pintura da página -->
   <script>
@@ -26,8 +28,14 @@
     })();
   </script>
   <meta property="og:title" content="Experiências — Arthur I. Stelzner">
-  <meta property="og:description" content="Eventos e reconhecimentos de Arthur I. Stelzner — WorldSkills e JEDI.">
+  <meta property="og:description" content="Recomendação do SENAI para o WorldSkills e participação no JEDI (Join.Valle) com o projeto AutoVox.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thurstelzner.github.io/MeuPortfolio/experiencias.html">
+  <meta property="og:site_name" content="Arthur I. Stelzner">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Experiências — Arthur I. Stelzner">
+  <meta name="twitter:description" content="Recomendação do SENAI para o WorldSkills e participação no JEDI (Join.Valle) com o projeto AutoVox.">
   <title>Experiências — Arthur I. Stelzner</title>
 
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -51,6 +59,7 @@
       .curtain { display: none !important; }
       body { overflow: auto !important; height: auto !important; }
       .experience-detail { display: none !important; }
+      .experience-more { display: none !important; }
     </style>
   </noscript>
 </head>
@@ -60,11 +69,12 @@
 
   <!-- O cabeçalho não aparece nas páginas separadas: inert o mantém fora do foco e da leitura de tela. -->
   <header class="ui" inert>
-    <a class="logo" href="index.html" aria-label="Arthur I. Stelzner — início">
+    <a class="logo" href="index.html">
       <span class="slideUp"><span>Arthur</span></span>
       <span class="slideUp"><span>I.</span></span>
       <span class="slideUp"><span>Stelzner</span></span>
-      <span class="logo-role" aria-hidden="true">Desenvolvedor Full Stack</span>
+      <span class="logo-role">Desenvolvedor Web</span>
+      <span class="sr-only"> — início</span>
     </a>
 
     <button class="mobile-nav" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
@@ -75,7 +85,7 @@
       <div class="left">
         <div class="contact">
           <ul>
-            <li>Desenvolvedor Full Stack</li>
+            <li>Desenvolvedor Web</li>
             <li class="email"><a href="mailto:arthurstelzner@gmail.com"><strong>arthurstelzner@gmail.com</strong></a></li>
           </ul>
         </div>
@@ -85,9 +95,9 @@
       <div class="right">
         <nav class="social" aria-label="Redes sociais">
           <ul>
-            <li><a href="https://github.com/ThurStelzner?tab=repositories" target="_blank" rel="noopener"><span>01</span> <strong>github</strong></a></li>
-            <li><a href="https://www.linkedin.com/in/arthur-iantas-stelzner-867a392b5" target="_blank" rel="noopener"><span>02</span> <strong>linkedin</strong></a></li>
-            <li><a href="https://wa.me/47997092604" target="_blank" rel="noopener"><span>03</span> <strong>whatsapp</strong></a></li>
+            <li><a href="https://github.com/ThurStelzner?tab=repositories" target="_blank" rel="noopener"><span aria-hidden="true">01</span> <strong>github</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://www.linkedin.com/in/arthur-iantas-stelzner-867a392b5" target="_blank" rel="noopener"><span aria-hidden="true">02</span> <strong>linkedin</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://wa.me/5547997092604" target="_blank" rel="noopener"><span aria-hidden="true">03</span> <strong>whatsapp</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
           </ul>
         </nav>
 
@@ -112,7 +122,7 @@
     </div>
   </header>
 
-  <section class="overlay experiences-panel is-open page-panel" id="experiencias" aria-labelledby="experiencias-titulo">
+  <main class="overlay experiences-panel is-open page-panel" id="experiencias" aria-labelledby="experiencias-titulo">
     <a class="btn-back" href="index.html" aria-label="Voltar ao início">
       <span class="btn-box"><span class="icon-close"></span></span>
     </a>
@@ -120,23 +130,23 @@
     <div class="overlay-scroll">
       <div class="experiences-panel-container">
         <header class="experiences-panel-head">
-          <h2 class="experiences-panel-title" id="experiencias-titulo">Experiências</h2>
-          <p class="experiences-panel-kicker">Eventos · Reconhecimentos</p>
+          <h1 class="experiences-panel-title" id="experiencias-titulo">Experiências</h1>
+          <p class="experiences-panel-kicker">Reconhecimentos · Participação</p>
         </header>
 
         <div class="experience-list">
           <article class="experience-item">
             <span class="experience-index" aria-hidden="true">01</span>
             <div class="experience-main">
-              <h3 class="experience-name">WorldSkills</h3>
-              <p class="experience-role">Recomendação — Sesi Senai</p>
-              <p class="experience-desc">Recomendação do Sesi Senai para o WorldSkills, a maior competição de educação profissional do mundo, reconhecendo o desempenho técnico e a dedicação ao longo do curso de Desenvolvimento de Sistemas.</p>
+              <h2 class="experience-name">WorldSkills</h2>
+              <p class="experience-role">Recomendação para o WorldSkills — SENAI</p>
+              <p class="experience-desc">Recomendação do SENAI para o WorldSkills, competição internacional de educação profissional, reconhecendo o desempenho técnico e a dedicação ao longo do curso de Desenvolvimento de Sistemas.</p>
             </div>
             <div class="experience-side">
               <div class="experience-meta">
                 <span>Recomendação</span>
-                <span>Sesi Senai</span>
-                <span>Competição internacional</span>
+                <span>SENAI</span>
+                <span>Curso técnico</span>
               </div>
               <button class="experience-more" type="button" data-experience="worldskills">
                 Veja mais <span aria-hidden="true">↗</span>
@@ -147,14 +157,14 @@
           <article class="experience-item">
             <span class="experience-index" aria-hidden="true">02</span>
             <div class="experience-main">
-              <h3 class="experience-name">JEDI</h3>
-              <p class="experience-role">Participação — Join.Valle</p>
-              <p class="experience-desc">Participação no JEDI — Jornada de Empreendedorismo, Desenvolvimento e Inovação, programa do Join.Valle que conecta estudantes e profissionais a desafios reais de inovação em Joinville.</p>
+              <h2 class="experience-name">JEDI</h2>
+              <p class="experience-role">Participação — SENAI/FIESC · Join.Valle</p>
+              <p class="experience-desc">Participação no JEDI — Jornada de Empreendedorismo, Desenvolvimento e Inovação, programa do Join.Valle em Joinville. Liderei a equipe de programação do AutoVox, protótipo para oficinas mecânicas, e apresentei o pitch do projeto.</p>
             </div>
             <div class="experience-side">
               <div class="experience-meta">
                 <span>Participação</span>
-                <span>Join.Valle</span>
+                <span>SENAI/FIESC</span>
                 <span>Joinville · SC</span>
               </div>
               <button class="experience-more" type="button" data-experience="jedi">
@@ -163,20 +173,43 @@
             </div>
           </article>
         </div>
+
+        <noscript>
+          <div class="experience-nojs">
+            <article>
+              <h3>WorldSkills</h3>
+              <p class="experience-nojs-role">Recomendação — SENAI</p>
+              <p>Durante o curso técnico em Desenvolvimento de Sistemas, recebi uma recomendação do SENAI para o WorldSkills, competição internacional de educação profissional.</p>
+              <p>A recomendação foi feita pelo SENAI com base no desempenho e na dedicação ao longo do curso técnico.</p>
+              <p>O WorldSkills acontece a cada dois anos e reúne estudantes de diversos países em provas práticas de habilidade técnica. A recomendação é uma indicação institucional do SENAI.</p>
+              <p>Com os colegas recomendados, participei de CTFs de treinamento — desafios de segurança no formato captura de bandeira. Também concluí cursos da Cisco Networking Academy: Introdução à Cibersegurança, Segurança de Endpoint e Defesa de Rede.</p>
+              <p>Para mim, a recomendação foi um reconhecimento do trabalho ao longo do curso e um estímulo para continuar estudando desenvolvimento e segurança.</p>
+            </article>
+
+            <article>
+              <h3>JEDI</h3>
+              <p class="experience-nojs-role">Participação — SENAI/FIESC · Join.Valle</p>
+              <p>Participei do JEDI — Jornada de Empreendedorismo, Desenvolvimento e Inovação, programa do Join.Valle realizado em Joinville, por meio do SENAI/FIESC.</p>
+              <p>No JEDI, liderei a equipe de programação do AutoVox, um protótipo para oficinas mecânicas.</p>
+              <p>Ao longo da jornada, participamos de mentorias com profissionais de mercado.</p>
+              <p>Foi minha primeira experiência de pitch: apresentei o projeto ao final e pratiquei comunicação técnica e defesa de ideias diante de uma plateia.</p>
+            </article>
+          </div>
+        </noscript>
       </div>
     </div>
-  </section>
+  </main>
 
-  <section class="overlay experience-detail" id="experiencia-detalhe" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="experiencia-titulo">
+  <section class="overlay experience-detail" id="experiencia-detalhe" role="dialog" aria-modal="true" aria-labelledby="experiencia-titulo" inert>
     <button class="btn-back" type="button" aria-label="Voltar para experiências" data-close-overlay>
       <span class="btn-box"><span class="icon-close"></span></span>
     </button>
 
-    <div class="overlay-scroll">
+    <div class="overlay-scroll" tabindex="0">
       <div class="experience-detail-container">
         <header class="experience-detail-head">
           <p class="experience-detail-kicker" id="experiencia-kicker"></p>
-          <h2 class="experience-detail-title" id="experiencia-titulo"></h2>
+          <h2 class="experience-detail-title" id="experiencia-titulo">Experiência</h2>
           <p class="experience-detail-role" id="experiencia-role"></p>
         </header>
 

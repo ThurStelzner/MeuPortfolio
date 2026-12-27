@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5">
-  <meta name="description" content="Sobre Arthur Iantas Stelzner — desenvolvedor full stack e vibe coder, criando aplicações web completas.">
+  <meta name="author" content="Arthur Iantas Stelzner">
+  <meta name="description" content="Sobre Arthur Iantas Stelzner, desenvolvedor web — curso técnico em Desenvolvimento de Sistemas no SENAI, projetos com PHP/Laravel, Python e Node.js e contato.">
   <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://thurstelzner.github.io/MeuPortfolio/sobre.html">
 
   <!-- Aplica o tema salvo antes de qualquer pintura da página -->
   <script>
@@ -26,8 +28,14 @@
     })();
   </script>
   <meta property="og:title" content="Sobre — Arthur I. Stelzner">
-  <meta property="og:description" content="Desenvolvedor full stack e vibe coder — aplicações web completas, da lógica ao design.">
+  <meta property="og:description" content="Conheça a trajetória, a formação e os projetos de Arthur Iantas Stelzner, desenvolvedor web.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thurstelzner.github.io/MeuPortfolio/sobre.html">
+  <meta property="og:site_name" content="Arthur I. Stelzner">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sobre — Arthur I. Stelzner">
+  <meta name="twitter:description" content="Conheça a trajetória, a formação e os projetos de Arthur Iantas Stelzner, desenvolvedor web.">
   <title>Sobre — Arthur I. Stelzner</title>
 
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -59,11 +67,12 @@
 
   <!-- O cabeçalho não aparece nas páginas separadas: inert o mantém fora do foco e da leitura de tela. -->
   <header class="ui" inert>
-    <a class="logo" href="index.html" aria-label="Arthur I. Stelzner — início">
+    <a class="logo" href="index.html">
       <span class="slideUp"><span>Arthur</span></span>
       <span class="slideUp"><span>I.</span></span>
       <span class="slideUp"><span>Stelzner</span></span>
-      <span class="logo-role" aria-hidden="true">Desenvolvedor Full Stack</span>
+      <span class="logo-role">Desenvolvedor Web</span>
+      <span class="sr-only"> — início</span>
     </a>
 
     <button class="mobile-nav" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
@@ -74,7 +83,7 @@
       <div class="left">
         <div class="contact">
           <ul>
-            <li>Desenvolvedor Full Stack</li>
+            <li>Desenvolvedor Web</li>
             <li class="email"><a href="mailto:arthurstelzner@gmail.com"><strong>arthurstelzner@gmail.com</strong></a></li>
           </ul>
         </div>
@@ -84,9 +93,9 @@
       <div class="right">
         <nav class="social" aria-label="Redes sociais">
           <ul>
-            <li><a href="https://github.com/ThurStelzner?tab=repositories" target="_blank" rel="noopener"><span>01</span> <strong>github</strong></a></li>
-            <li><a href="https://www.linkedin.com/in/arthur-iantas-stelzner-867a392b5" target="_blank" rel="noopener"><span>02</span> <strong>linkedin</strong></a></li>
-            <li><a href="https://wa.me/47997092604" target="_blank" rel="noopener"><span>03</span> <strong>whatsapp</strong></a></li>
+            <li><a href="https://github.com/ThurStelzner?tab=repositories" target="_blank" rel="noopener"><span aria-hidden="true">01</span> <strong>github</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://www.linkedin.com/in/arthur-iantas-stelzner-867a392b5" target="_blank" rel="noopener"><span aria-hidden="true">02</span> <strong>linkedin</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://wa.me/5547997092604" target="_blank" rel="noopener"><span aria-hidden="true">03</span> <strong>whatsapp</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
           </ul>
         </nav>
 
@@ -111,7 +120,7 @@
     </div>
   </header>
 
-  <section class="overlay about is-open page-panel" id="sobre" aria-labelledby="sobre-titulo">
+  <main class="overlay about is-open page-panel" id="sobre" aria-labelledby="sobre-titulo">
     <a class="btn-back" href="index.html" aria-label="Voltar ao início">
       <span class="btn-box"><span class="icon-close"></span></span>
     </a>
@@ -119,36 +128,37 @@
     <div class="overlay-scroll">
       <div class="container">
         <div class="left">
-          <h2 class="heading" id="sobre-titulo">Desenvolvedor Full Stack, transformando ideias em interfaces com personalidade e precisão.</h2>
-          <p>Meu nome é Arthur Iantas Stelzner, desenvolvedor full stack e vibe coder. Crio aplicações web completas, unindo lógica, design e IA em cada projeto.</p>
-          <p>Sou apaixonado por tecnologia e tenho facilidade para aprender. Na rede Senai, desenvolvi projetos CRUD e Situações de Aprendizagem, colocando em prática tudo o que venho aprendendo ao longo do curso.</p>
-          <p>Hoje busco aprimorar minhas habilidades, explorar novas tecnologias e criar experiências digitais que unam design e código.</p>
+          <h1 class="heading" id="sobre-titulo">Desenvolvedor Web, com foco em back-end, APIs e bancos de dados.</h1>
+          <p>Meu nome é Arthur Iantas Stelzner, desenvolvedor web. Crio APIs e aplicações web com PHP/Laravel, Python e Node.js, usando MySQL, Docker e Git.</p>
+          <p>Estudei Desenvolvimento de Sistemas no SENAI, onde desenvolvi aplicações com CRUD, MVC e MySQL. Também desenvolvi o PublicEye, uma CLI de OSINT em Python, e o SpaceFy, um sistema de reservas em Laravel.</p>
+          <p>Estou disponível para oportunidades de estágio e para projetos sob demanda, com atuação remota. Posso ajudar com sites institucionais e landing pages, sistemas web para organizar cadastros e rotinas (CRUD), integração com bancos de dados e APIs, além de manutenção e melhoria de aplicações existentes.</p>
           <div class="about-cta">
-            <a class="arrow-link" href="mailto:arthurstelzner@gmail.com">Vamos conversar <span aria-hidden="true">→</span></a>
+            <a class="arrow-link" href="mailto:arthurstelzner@gmail.com">Vamos conversar <span class="sr-only">por e-mail</span> <span aria-hidden="true">→</span></a>
           </div>
         </div>
 
         <div class="right">
           <div class="info">
-            <h5 class="heading">Disponibilidade</h5>
-            <h6 class="title">Estágio &amp; projetos —</h6>
+            <h2 class="heading">Disponibilidade</h2>
+            <h3 class="title">Estágio e projetos —</h3>
             <p>Aberto a oportunidades</p>
             <p>Remoto</p>
           </div>
 
           <div class="info">
-            <h5 class="heading">Contato</h5>
-            <h6 class="title">Fale comigo —</h6>
+            <h2 class="heading">Contato</h2>
+            <h3 class="title">Fale comigo —</h3>
             <ul>
               <li><a href="mailto:arthurstelzner@gmail.com">arthurstelzner@gmail.com</a></li>
-              <li><a href="https://wa.me/47997092604" target="_blank" rel="noopener">+55 47 99709-2604</a></li>
-              <li><a href="https://github.com/ThurStelzner" target="_blank" rel="noopener">github.com/ThurStelzner</a></li>
+              <li><a href="https://wa.me/5547997092604" target="_blank" rel="noopener">+55 47 99709-2604<span class="sr-only"> (abre em nova aba)</span></a></li>
+              <li><a href="https://github.com/ThurStelzner" target="_blank" rel="noopener">github.com/ThurStelzner<span class="sr-only"> (abre em nova aba)</span></a></li>
+              <li><a href="https://www.linkedin.com/in/arthur-iantas-stelzner-867a392b5" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> — perfil profissional (abre em nova aba)</span></a></li>
             </ul>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </main>
 
   <script src="js/app.js"></script>
 </body>

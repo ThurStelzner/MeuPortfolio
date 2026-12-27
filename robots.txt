@@ -1,0 +1,8 @@
+# GitHub Pages em projeto (usuário.github.io/MeuPortfolio): os rastreadores
+# buscam robots.txt na raiz do domínio, não neste subdiretório. Este arquivo
+# documenta a política do site e o endereço do sitemap; para controlar a raiz
+# seria necessário um domínio próprio ou um repositório de usuário.
+User-agent: *
+Allow: /
+
+Sitemap: https://thurstelzner.github.io/MeuPortfolio/sitemap.xml

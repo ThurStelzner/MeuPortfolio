@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5">
-  <meta name="description" content="Projetos de Arthur I. Stelzner: AutoVox, oficina mecânica controlada por voz; PublicEye, ferramenta de OSINT ético; e Spacefy, reserva de salas de coworking sem conflito.">
+  <meta name="author" content="Arthur Iantas Stelzner">
+  <meta name="description" content="Projetos de Arthur I. Stelzner: AutoVox (protótipo em equipe no JEDI), PublicEye (CLI de OSINT em Python) e SpaceFy (reservas em Laravel).">
   <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://thurstelzner.github.io/MeuPortfolio/projetos.html">
 
   <!-- Aplica o tema salvo antes de qualquer pintura da página -->
   <script>
@@ -25,10 +27,16 @@
       } catch (error) {}
     })();
   </script>
-  <meta property="og:title" content="Projetos - Arthur I. Stelzner">
-  <meta property="og:description" content="AutoVox, oficina mecânica controlada por voz. PublicEye, OSINT ético. Spacefy, reservas de salas de coworking sem conflito. Projetos de Arthur I. Stelzner.">
+  <meta property="og:title" content="Projetos — Arthur I. Stelzner">
+  <meta property="og:description" content="AutoVox, protótipo em equipe no JEDI; PublicEye, CLI de OSINT em Python; SpaceFy, sistema de reservas em Laravel. Projetos de Arthur I. Stelzner.">
   <meta property="og:type" content="website">
-  <title>Projetos - Arthur I. Stelzner</title>
+  <meta property="og:url" content="https://thurstelzner.github.io/MeuPortfolio/projetos.html">
+  <meta property="og:site_name" content="Arthur I. Stelzner">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Projetos — Arthur I. Stelzner">
+  <meta name="twitter:description" content="AutoVox, PublicEye e SpaceFy: projetos de Arthur I. Stelzner.">
+  <title>Projetos — Arthur I. Stelzner</title>
 
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,11 +68,12 @@
 
   <!-- O cabeçalho não aparece nas páginas separadas: inert o mantém fora do foco e da leitura de tela. -->
   <header class="ui" inert>
-    <a class="logo" href="index.html" aria-label="Arthur I. Stelzner - início">
+    <a class="logo" href="index.html">
       <span class="slideUp"><span>Arthur</span></span>
       <span class="slideUp"><span>I.</span></span>
       <span class="slideUp"><span>Stelzner</span></span>
-      <span class="logo-role" aria-hidden="true">Desenvolvedor Full Stack</span>
+      <span class="logo-role">Desenvolvedor Web</span>
+      <span class="sr-only"> — início</span>
     </a>
 
     <button class="mobile-nav" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
@@ -75,7 +84,7 @@
       <div class="left">
         <div class="contact">
           <ul>
-            <li>Desenvolvedor Full Stack</li>
+            <li>Desenvolvedor Web</li>
             <li class="email"><a href="mailto:arthurstelzner@gmail.com"><strong>arthurstelzner@gmail.com</strong></a></li>
           </ul>
         </div>
@@ -85,9 +94,9 @@
       <div class="right">
         <nav class="social" aria-label="Redes sociais">
           <ul>
-            <li><a href="https://github.com/ThurStelzner?tab=repositories" target="_blank" rel="noopener"><span>01</span> <strong>github</strong></a></li>
-            <li><a href="https://www.linkedin.com/in/arthur-iantas-stelzner-867a392b5" target="_blank" rel="noopener"><span>02</span> <strong>linkedin</strong></a></li>
-            <li><a href="https://wa.me/47997092604" target="_blank" rel="noopener"><span>03</span> <strong>whatsapp</strong></a></li>
+            <li><a href="https://github.com/ThurStelzner?tab=repositories" target="_blank" rel="noopener"><span aria-hidden="true">01</span> <strong>github</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://www.linkedin.com/in/arthur-iantas-stelzner-867a392b5" target="_blank" rel="noopener"><span aria-hidden="true">02</span> <strong>linkedin</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://wa.me/5547997092604" target="_blank" rel="noopener"><span aria-hidden="true">03</span> <strong>whatsapp</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
           </ul>
         </nav>
 
@@ -112,7 +121,7 @@
     </div>
   </header>
 
-  <section class="overlay projects-panel is-open page-panel" id="projetos" aria-labelledby="projetos-titulo">
+  <main class="overlay projects-panel is-open page-panel" id="projetos" aria-labelledby="projetos-titulo">
     <a class="btn-back" href="index.html" aria-label="Voltar ao início">
       <span class="btn-box"><span class="icon-close"></span></span>
     </a>
@@ -120,20 +129,20 @@
     <div class="overlay-scroll">
       <div class="projects-panel-container">
         <header class="projects-panel-head">
-          <h2 class="projects-panel-title" id="projetos-titulo">Projetos</h2>
-          <p class="projects-panel-kicker">Selecionado · 2026</p>
+          <h1 class="projects-panel-title" id="projetos-titulo">Projetos</h1>
+          <p class="projects-panel-kicker">Três projetos · 2026</p>
         </header>
 
         <ul class="project-list">
           <li class="project-item">
-            <a class="project-card" href="https://github.com/ThurStelzner/autovox" target="_blank" rel="noopener" data-project="autovox">
+            <a class="project-card" href="mailto:arthurstelzner@gmail.com?subject=AutoVox%20%E2%80%94%20pedido%20de%20demonstra%C3%A7%C3%A3o" data-project="autovox">
               <span class="project-card-index" aria-hidden="true">01</span>
               <span class="project-card-main">
                 <span class="project-card-name">Auto<br>Vox</span>
-                <span class="project-card-desc">A oficina mecânica que trabalha com você: diga o que precisa e o sistema organiza as ordens de serviço e o pátio em tempo real.</span>
+                <span class="project-card-desc">Protótipo em equipe criado no JEDI para oficinas mecânicas: usa reconhecimento de voz e IA para registrar pedidos e organizar ordens de serviço e o pátio. Liderei a equipe de programação e apresentei o pitch.</span>
               </span>
               <span class="project-card-meta">
-                <span>MVP</span>
+                <span>Protótipo</span>
                 <span>2026</span>
                 <span>Aplicativo web</span>
                 <span>Node.js · MySQL · IA</span>
@@ -146,15 +155,16 @@
               <span class="project-card-index" aria-hidden="true">02</span>
               <span class="project-card-main">
                 <span class="project-card-name">Public<br>Eye</span>
-                <span class="project-card-desc">OSINT ético e transparente: cruza dados públicos de domínios, IPs, CEPs, CNPJs e muito mais, em uma CLI e uma interface web com terminal integrado.</span>
+                <span class="project-card-desc">Ferramenta de OSINT ético em Python para consultar dados públicos de domínios, IPs, CEPs, CNPJs e outras fontes. Tem CLI com cache em disco e saída em JSON; a interface web está em desenvolvimento.</span>
               </span>
               <span class="project-card-meta">
                 <span>MVP</span>
                 <span>2026</span>
-                <span>CLI + aplicativo web</span>
-                <span>Python · React · APIs públicas</span>
+                <span>CLI em Python</span>
+                <span>Python · Typer · Rich · asyncio</span>
               </span>
               <span class="project-card-arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (abre em nova aba)</span>
             </a>
           </li>
           <li class="project-item">
@@ -162,23 +172,24 @@
               <span class="project-card-index" aria-hidden="true">03</span>
               <span class="project-card-main">
                 <span class="project-card-name">Space<br>fy</span>
-                <span class="project-card-desc">Reserva de salas de coworking sem conflito: o cliente escolhe o espaço, vê os horários livres e confirma em três passos, com painel do dia para a recepção.</span>
+                <span class="project-card-desc">Sistema de reservas para salas e espaços compartilhados feito com Laravel. A base pública tem login e cadastro de espaços; o fluxo de reserva por turnos e o painel do dia estão em desenvolvimento.</span>
               </span>
               <span class="project-card-meta">
-                <span>MVP</span>
+                <span>Em desenvolvimento</span>
                 <span>2026</span>
                 <span>Aplicativo web</span>
                 <span>Laravel · PHP · MySQL · Tailwind</span>
               </span>
               <span class="project-card-arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (abre em nova aba)</span>
             </a>
           </li>
         </ul>
       </div>
     </div>
-  </section>
+  </main>
 
-  <section class="overlay case-study" id="case-study" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="case-title">
+  <section class="overlay case-study" id="case-study" role="dialog" aria-modal="true" aria-labelledby="case-title" inert>
     <button class="btn-back" type="button" aria-label="Voltar para projetos" data-close-overlay>
       <span class="btn-box"><span class="icon-close"></span></span>
     </button>
@@ -187,13 +198,13 @@
       <div class="case-container">
         <div class="case-head">
           <p class="case-kicker" id="case-kicker">Projeto 01</p>
-          <h2 class="case-title" id="case-title"></h2>
+          <h2 class="case-title" id="case-title">Projeto</h2>
         </div>
 
         <div class="case-body">
           <div class="case-summary">
-            <p id="case-description"></p>
-            <a class="arrow-link" id="case-link" href="#" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">↗</span></a>
+            <p id="case-description">Descrição do projeto.</p>
+            <a class="arrow-link" id="case-link" href="#" target="_blank" rel="noopener"><span id="case-link-label">Ver no GitHub</span> <span aria-hidden="true">↗</span><span class="sr-only" id="case-link-hint"> (abre em nova aba)</span></a>
           </div>
 
           <aside class="case-meta" aria-label="Detalhes do projeto">
@@ -205,15 +216,6 @@
         </div>
 
         <div class="case-photos" id="case-photos" hidden></div>
-      </div>
-    </div>
-
-    <div class="dev-modal" id="case-private" hidden role="dialog" aria-modal="true" aria-labelledby="case-private-title">
-      <div class="dev-modal-box">
-        <button class="dev-modal-close" type="button" aria-label="Fechar aviso" data-close-dev-modal>&times;</button>
-        <p class="dev-modal-kicker">Projeto em desenvolvimento</p>
-        <h3 class="dev-modal-title" id="case-private-title">Ainda não disponível</h3>
-        <p class="dev-modal-text">Este projeto está em desenvolvimento e o repositório é privado, então o código ainda não está disponível publicamente. Em breve ele estará aberto.</p>
       </div>
     </div>
   </section>

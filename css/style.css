@@ -203,6 +203,20 @@ img, svg {
   outline-offset: 4px;
 }
 
+/* Texto disponível só para leitores de tela. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* --------------------------------- loader --------------------------------- */
 
 .curtain {
@@ -754,9 +768,14 @@ body.mobileNavOpen .mobile-nav-inner::after {
   will-change: transform;
 }
 
+.projects-nav {
+  width: 95%;
+  transform-style: preserve-3d;
+}
+
 .projects {
   position: relative;
-  width: 95%;
+  width: 100%;
   text-align: right;
   transform-style: preserve-3d;
 }
@@ -975,6 +994,7 @@ body.outro .projectContainer {
 }
 
 .case-study {
+  z-index: 8;
   background-color: var(--bg);
   transition:
     opacity .5s var(--ease-out),
@@ -1701,6 +1721,7 @@ html.night-mode .about .info a:hover {
 /* ------------------------ detalhe da experiência -------------------------- */
 
 .experience-detail {
+  z-index: 8;
   background-color: var(--bg);
   transition:
     opacity .5s var(--ease-out),
@@ -1998,6 +2019,13 @@ html.night-mode .about .info a:hover {
   border: 0;
 }
 
+/* Área de toque maior que o traço visível, sem mudar o desenho do indicador. */
+.carousel-dot::before {
+  content: '';
+  position: absolute;
+  inset: -11px -3px;
+}
+
 .carousel-dot::after {
   content: '';
   position: absolute;
@@ -2124,96 +2152,46 @@ html.night-mode .about .info a:hover {
   display: none;
 }
 
-/* Projetos privados: o aviso "em desenvolvimento" abre em modal. */
-.arrow-link[hidden] {
+.arrow-link[hidden],
+.arrow-link span[hidden] {
   display: none;
 }
 
-.dev-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, .62);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  animation: devModalFade .3s var(--ease-out);
+/* Detalhes das experiências exibidos apenas quando o JavaScript está desativado. */
+.experience-nojs {
+  display: grid;
+  gap: 32px;
+  margin-top: 40px;
 }
 
-.dev-modal[hidden] {
-  display: none;
+.experience-nojs article {
+  max-width: 72ch;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
 
-.dev-modal-box {
-  position: relative;
-  width: min(440px, 100%);
-  padding: 40px 32px 32px;
-  border: 1px solid var(--line-strong);
-  border-radius: 14px;
-  background: var(--bg);
-  text-align: center;
-  animation: devModalPop .35s var(--ease-out);
-}
-
-.dev-modal-close {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ui);
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color .25s var(--ease-out), color .25s var(--ease-out);
-}
-
-.dev-modal-close:hover,
-.dev-modal-close:focus-visible {
-  background: var(--line);
-  color: var(--accent);
-}
-
-.dev-modal-kicker {
-  margin-bottom: 10px;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.dev-modal-title {
-  margin-bottom: 14px;
+.experience-nojs h3 {
+  margin-bottom: 6px;
   font-family: var(--font-display);
-  font-size: clamp(26px, 4vw, 36px);
-  font-weight: 900;
-  font-stretch: 115%;
+  font-size: 24px;
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -.02em;
   text-transform: uppercase;
 }
 
-.dev-modal-text {
+.experience-nojs .experience-nojs-role {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.experience-nojs p {
+  margin-top: 14px;
   color: var(--muted);
   font-size: 15px;
-  line-height: 1.55;
-}
-
-@keyframes devModalFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes devModalPop {
-  from { opacity: 0; transform: translateY(14px) scale(.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  line-height: 1.65;
 }
 
 /* ------------------------------- responsivo -------------------------------- */
@@ -2490,6 +2468,10 @@ html.night-mode .about .info a:hover {
     transform: none !important;
   }
 
+  .projects-nav {
+    width: 100%;
+  }
+
   .projects {
     width: 100%;
   }
@@ -2571,7 +2553,7 @@ html.night-mode .about .info a:hover {
 
   .experience-detail,
   .case-study {
-    z-index: 6;
+    z-index: 10;
   }
 
   .about .overlay-scroll,
@@ -2591,6 +2573,11 @@ html.night-mode .about .info a:hover {
 
   .overlay .btn-back::before {
     display: none;
+  }
+
+  /* No teclado, o anel de foco do botão fechar continua visível no mobile. */
+  .overlay .btn-back:focus-visible::before {
+    display: block;
   }
 
   .about .container,
@@ -2990,6 +2977,19 @@ html.night-mode .about .info a:hover {
 
   .case-meta {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ----------------------------- cores forçadas ----------------------------- */
+
+@media (forced-colors: active) {
+  .skills-panel-title,
+  .experiences-panel-title,
+  .projects-panel-title,
+  .case-title,
+  .experience-detail-title {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
   }
 }
 

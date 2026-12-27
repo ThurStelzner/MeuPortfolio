@@ -25,7 +25,8 @@
   const caseType = document.getElementById('case-type');
   const caseStack = document.getElementById('case-stack');
   const caseLink = document.getElementById('case-link');
-  const casePrivateNote = document.getElementById('case-private');
+  const caseLinkLabel = document.getElementById('case-link-label');
+  const caseLinkHint = document.getElementById('case-link-hint');
   const casePhotos = document.getElementById('case-photos');
 
   const experienceDetailOverlay = document.getElementById('experiencia-detalhe');
@@ -36,6 +37,9 @@
   const experienceText = document.getElementById('experiencia-texto');
   const experienceMeta = document.getElementById('experiencia-meta');
   const experiencePhotos = document.getElementById('experiencia-fotos');
+
+  const homeTagline = document.querySelector('.home-tagline');
+  const themeStatus = document.querySelector('[data-theme-status]');
 
   const desktopQuery = window.matchMedia('(min-width: 768px)');
   const hoverQuery = window.matchMedia('(hover: hover)');
@@ -52,56 +56,63 @@
   }[body.dataset.page] || null;
 
   const originalTitle = document.title;
+  const contactEmail = 'arthurstelzner@gmail.com';
 
   const projects = {
     autovox: {
       kicker: 'Projeto 01',
+      name: 'AutoVox',
       title: 'Auto<br>Vox',
-      description: 'AutoVox é a oficina mecânica que trabalha com você. Em vez de planilhas e papel, basta falar: o sistema entende o pedido, organiza as ordens de serviço e mantém o pátio atualizado em tempo real, avisando o cliente assim que o carro fica pronto. Mais tempo com a mão na massa, menos tempo no computador, pensado para a correria de quem vive a rotina da oficina.',
-      status: 'MVP',
+      description: 'AutoVox é um protótipo em equipe desenvolvido no JEDI para oficinas mecânicas. A proposta usa reconhecimento de voz e IA para registrar pedidos e organizar ordens de serviço e o pátio, no lugar de planilhas e papel. No projeto, liderei a equipe de programação e apresentei o pitch. O repositório é privado e o código não está disponível publicamente; para conhecer o projeto ou solicitar uma demonstração, entre em contato por e-mail.',
+      status: 'Protótipo em equipe',
       year: '2026',
       type: 'Aplicativo web',
-      stack: 'Node.js · Express · MySQL · Tailwind · IA',
-      href: 'https://github.com/ThurStelzner/autovox',
+      stack: 'Node.js · Express · MySQL · Tailwind CSS · IA',
+      href: `mailto:${contactEmail}?subject=${encodeURIComponent('AutoVox — pedido de demonstração')}`,
+      linkLabel: 'Projeto privado — pedir demonstração',
       private: true,
       photos: [
-        { src: 'assets/images/autovox-1.png', alt: 'Painel do pátio do AutoVox com as ordens de serviço em tempo real' },
-        { src: 'assets/images/autovox-2.png', alt: 'Assistente de voz do AutoVox interpretando o pedido do mecânico' },
-        { src: 'assets/images/autovox-3.png', alt: 'Modo TV do AutoVox exibindo o status do pátio para toda a oficina' }
+        { src: 'assets/images/autovox-1.png', width: 1920, height: 1080, alt: 'Painel do pátio do AutoVox com ordens de serviço' },
+        { src: 'assets/images/autovox-2.png', width: 1920, height: 1080, alt: 'Tela do assistente de voz do AutoVox' },
+        { src: 'assets/images/autovox-3.png', width: 1920, height: 1080, alt: 'Modo TV do AutoVox exibindo o status do pátio para a oficina' }
       ]
     },
     publiceye: {
       kicker: 'Projeto 02',
+      name: 'PublicEye',
       title: 'Public<br>Eye',
-      description: 'PublicEye é uma ferramenta de OSINT feita para investigar o que está publicamente disponível, e só isso. Cada fonte é uma API oficial ou um dado aberto: domínios e DNS, IPs, CEPs, CNPJs, Tabela FIPE, clima, criptomoedas e dados do Congresso. Tudo com rate limit, cache em disco e relatórios reprodutíveis, em uma CLI e uma interface web com terminal integrado. Transparência e uso responsável desde a primeira linha.',
+      description: 'PublicEye é uma ferramenta de OSINT ético feita para consultar informações publicamente disponíveis, e só isso. Reúne fontes públicas documentadas — DNS, WHOIS, RDAP, BrasilAPI, ViaCEP, FIPE, CoinGecko, Open-Meteo e dados abertos da Câmara dos Deputados — em uma CLI em Python com cache em disco, rate limit por provider e saída em JSON. A interface web (React, TypeScript e Vite), com terminal integrado, está em desenvolvimento na branch feat/frontend.',
       status: 'MVP',
       year: '2026',
-      type: 'CLI + aplicativo web',
-      stack: 'Python · Typer · Rich · asyncio · React · Vite',
+      type: 'CLI em Python · web em desenvolvimento',
+      stack: 'Python · Typer · Rich · asyncio · React · TypeScript · Vite',
       href: 'https://github.com/ThurStelzner/PublicEye',
+      linkLabel: 'Ver no GitHub',
       private: false,
       photos: [
-        { src: 'assets/images/publiceye-1.png', alt: 'Tela de abertura do PublicEye com a identidade visual e o olho formado por partículas' },
-        { src: 'assets/images/publiceye-2.png', alt: 'Terminal do PublicEye com o menu das funcionalidades disponíveis' },
-        { src: 'assets/images/publiceye-3.png', alt: 'Consulta real de IP no PublicEye com ASN, geolocalização e operadora' }
+        { src: 'assets/images/publiceye-1.png', width: 3200, height: 1800, alt: 'Tela de abertura do PublicEye com a identidade visual e o olho formado por partículas' },
+        { src: 'assets/images/publiceye-2.png', width: 3200, height: 1800, alt: 'Terminal do PublicEye com o menu das funcionalidades disponíveis' },
+        { src: 'assets/images/publiceye-3.png', width: 3200, height: 1800, alt: 'Consulta de IP no PublicEye com ASN, geolocalização e operadora' }
       ]
     },
     spacefy: {
       kicker: 'Projeto 03',
+      name: 'SpaceFy',
       title: 'Space<br>fy',
-      description: 'Spacefy é um sistema de reservas para espaços compartilhados, como salões, estúdios e salas de reunião. O cliente escolhe o espaço, vê os horários livres e confirma em três passos; uma transação no banco com lock bloqueia qualquer sobreposição de horários, então reserva duplicada é impossível. A recepção acompanha o dia inteiro em um painel único, e o admin cuida do catálogo e das fotos dos espaços.',
-      status: 'MVP',
+      description: 'SpaceFy é um sistema de reservas para salas e espaços compartilhados, feito com Laravel. A versão pública já tem autenticação, perfis de admin e cliente e cadastro de espaços com nome, capacidade, preço, foto e estado. Em desenvolvimento estão a vitrine de espaços, a reserva por turnos fixos (Manhã, Tarde e Noite), o calendário de disponibilidade, a página Minhas Reservas, o Painel do Dia (07h às 07h) e a galeria de até cinco fotos por espaço — as imagens abaixo mostram essa etapa em andamento. Para evitar reservas duplicadas, o fluxo de reserva usa transação com lock na linha do espaço e verificação de sobreposição antes de gravar.',
+      status: 'Em desenvolvimento',
       year: '2026',
       type: 'Aplicativo web',
-      stack: 'Laravel 13 · PHP 8.5 · MySQL · Blade · Tailwind CSS · Vite',
+      stack: 'Laravel 13 · PHP 8.3+ · MySQL/MariaDB · Blade · Tailwind CSS · Vite',
       href: 'https://github.com/ThurStelzner/SpaceFy',
+      linkLabel: 'Ver no GitHub',
       private: false,
       photos: [
-        { src: 'assets/images/spacefy-1.png', alt: 'Vitrine do Spacefy com os espaços disponíveis para reserva por hora' },
-        { src: 'assets/images/spacefy-2.png', alt: 'Calendário de disponibilidade do Spacefy ao lado da galeria do espaço' },
-        { src: 'assets/images/spacefy-3.png', alt: 'Horários livres selecionados e botão de confirmar reserva no Spacefy' },
-        { src: 'assets/images/spacefy-4.png', alt: 'Painel do Dia do Spacefy com reservas em andamento, a seguir e encerradas' },
-        { src: 'assets/images/spacefy-5.png', alt: 'Dashboard do Spacefy com os espaços cadastrados, capacidade, preço e estado' }
+        { src: 'assets/images/spacefy-1.png', width: 1920, height: 1080, alt: 'Vitrine do SpaceFy com os espaços disponíveis para reserva por turno' },
+        { src: 'assets/images/spacefy-2.png', width: 1920, height: 1080, alt: 'Calendário de disponibilidade do SpaceFy ao lado da galeria do espaço' },
+        { src: 'assets/images/spacefy-3.png', width: 1920, height: 1080, alt: 'Turnos livres selecionados e botão de confirmar reserva no SpaceFy' },
+        { src: 'assets/images/spacefy-4.png', width: 1920, height: 1080, alt: 'Painel do Dia do SpaceFy com reservas em andamento, a seguir e encerradas' },
+        { src: 'assets/images/spacefy-5.png', width: 1920, height: 1080, alt: 'Dashboard do SpaceFy com os espaços cadastrados, capacidade, preço e estado' }
       ]
     }
   };
@@ -119,48 +130,50 @@
 
   const experiences = {
     worldskills: {
-      kicker: 'Experiência — 01',
+      kicker: 'Recomendação — 01',
+      name: 'WorldSkills',
       title: 'World<br>Skills',
-      role: 'Recomendação — Sesi Senai',
-      lead: 'Durante o curso técnico em Desenvolvimento de Sistemas fui um dos seis alunos recomendados pelo Sesi Senai para o WorldSkills, a maior competição de educação profissional do mundo.',
+      role: 'Recomendação — SENAI',
+      lead: 'Durante o curso técnico em Desenvolvimento de Sistemas, recebi uma recomendação do SENAI para o WorldSkills, competição internacional de educação profissional.',
       text: [
-        'A recomendação nasceu de projetos, situações de aprendizagem e desafios práticos que exigiram lógica, organização e trabalho em equipe.',
-        'O WorldSkills acontece a cada dois anos e reúne estudantes de dezenas de países em provas práticas de habilidade técnica. A indicação do Sesi Senai reconhece o desempenho e a dedicação dentro da instituição.',
-        'Com os colegas recomendados, participamos de CTFs de treinamento — desafios de segurança no formato captura de bandeira — e, com isso, conquistamos cursos da Cisco Networking Academy.',
-        'Para mim, a recomendação vale mais do que um prêmio: foi o sinal de que o caminho que escolhi — programar, resolver problemas e aprender todos os dias — está dando certo.'
+        'A recomendação foi feita pelo SENAI com base no desempenho e na dedicação ao longo do curso técnico.',
+        'O WorldSkills acontece a cada dois anos e reúne estudantes de diversos países em provas práticas de habilidade técnica. A recomendação é uma indicação institucional do SENAI.',
+        'Com os colegas recomendados, participei de CTFs de treinamento — desafios de segurança no formato captura de bandeira. Também concluí cursos da Cisco Networking Academy: Introdução à Cibersegurança, Segurança de Endpoint e Defesa de Rede.',
+        'Para mim, a recomendação foi um reconhecimento do trabalho ao longo do curso e um estímulo para continuar estudando desenvolvimento e segurança.'
       ],
       meta: [
         { label: 'Tipo', value: 'Recomendação' },
-        { label: 'Instituição', value: 'Sesi Senai' },
+        { label: 'Instituição', value: 'SENAI' },
         { label: 'Curso', value: 'Técnico em Desenvolvimento de Sistemas' },
-        { label: 'Grupo', value: '6 alunos recomendados' },
+        { label: 'Grupo', value: 'Alunos recomendados pelo SENAI' },
         { label: 'Destaques', value: 'CTFs de treinamento e cursos da Cisco Networking Academy' }
       ],
       photos: []
     },
     jedi: {
       kicker: 'Experiência — 02',
+      name: 'JEDI',
       title: 'JEDI',
-      role: 'Selecionado pelo SENAI — FIESC',
-      lead: 'Fui selecionado a dedo pelo SENAI para representar a FIESC no JEDI — a Jornada de Empreendedorismo, Desenvolvimento e Inovação, promovida pelo Join.Valle em Joinville.',
+      role: 'Participação — SENAI/FIESC · Join.Valle',
+      lead: 'Participei do JEDI — Jornada de Empreendedorismo, Desenvolvimento e Inovação, programa do Join.Valle realizado em Joinville, por meio do SENAI/FIESC.',
       text: [
-        'A seleção foi a dedo: o SENAI me escolheu para representar a FIESC no JEDI, uma jornada que coloca equipes diante de problemas reais de empresas e da sociedade.',
-        'Ao longo do programa acompanhei mentorias valiosas com profissionais de mercado — conversas que mudaram a forma como eu olhava para o problema, para o usuário e para o produto.',
-        'Com a equipe, criamos o AutoVox: uma solução pensada para oficinas mecânicas, apresentada por nós ao final da jornada.',
-        'Mais do que o projeto, o JEDI foi a experiência que mais aproximou tecnologia de negócio — e defender o AutoVox em público foi onde venci minhas inseguranças sociais.'
+        'No JEDI, liderei a equipe de programação do AutoVox, um protótipo para oficinas mecânicas.',
+        'Ao longo da jornada, participamos de mentorias com profissionais de mercado.',
+        'Foi minha primeira experiência de pitch: apresentei o projeto ao final e pratiquei comunicação técnica e defesa de ideias diante de uma plateia.'
       ],
       meta: [
-        { label: 'Tipo', value: 'Seleção pelo SENAI' },
-        { label: 'Representação', value: 'FIESC' },
-        { label: 'Projeto', value: 'AutoVox — oficinas mecânicas' },
+        { label: 'Tipo', value: 'Participação pelo SENAI/FIESC' },
+        { label: 'Atuação', value: 'Líder da equipe de programação · Apresentador do pitch' },
+        { label: 'Equipe', value: 'AutoVox' },
+        { label: 'Projeto', value: 'AutoVox — protótipo para oficinas mecânicas' },
         { label: 'Programa', value: 'Jornada de Empreendedorismo, Desenvolvimento e Inovação' },
         { label: 'Organização', value: 'Join.Valle' },
         { label: 'Local', value: 'Joinville · SC' }
       ],
       photos: [
-        { src: 'assets/images/GAB_0696.webp', alt: 'Arthur falando ao microfone no palco do JEDI' },
-        { src: 'assets/images/GAB_0723.webp', alt: 'Arthur apresentando ao lado do painel do JEDI, no Ágora Tech Park' },
-        { src: 'assets/images/GAB_0757.webp', alt: 'Plateia acompanhando as apresentações do JEDI' }
+        { src: 'assets/images/GAB_0696.webp', width: 1280, height: 1920, alt: 'Arthur falando ao microfone no palco do JEDI' },
+        { src: 'assets/images/GAB_0723.webp', width: 1280, height: 1920, alt: 'Arthur apresentando ao lado do painel do JEDI' },
+        { src: 'assets/images/GAB_0757.webp', width: 1920, height: 1280, alt: 'Plateia acompanhando as apresentações do JEDI' }
       ]
     }
   };
@@ -256,11 +269,7 @@
   desktopQuery.addEventListener('change', () => {
     layoutStage();
     if (desktopQuery.matches) {
-      body.classList.remove('mobileNavOpen');
-      if (mobileNav) {
-        mobileNav.setAttribute('aria-expanded', 'false');
-        mobileNav.setAttribute('aria-label', 'Abrir menu');
-      }
+      closeMobileNav();
     }
   });
 
@@ -278,6 +287,20 @@
     });
   }
 
+  function setMobileNavBackground(isInert) {
+    [stagePerspective, homeTagline].forEach((element) => {
+      if (!element) return;
+
+      if (isInert) {
+        element.setAttribute('inert', '');
+        element.setAttribute('aria-hidden', 'true');
+      } else {
+        element.removeAttribute('inert');
+        element.removeAttribute('aria-hidden');
+      }
+    });
+  }
+
   function closeMobileNav({ restoreFocus = false } = {}) {
     if (!mobileNav) return;
 
@@ -285,6 +308,7 @@
     body.classList.remove('mobileNavOpen');
     mobileNav.setAttribute('aria-expanded', 'false');
     mobileNav.setAttribute('aria-label', 'Abrir menu');
+    setMobileNavBackground(false);
 
     if (wasOpen && restoreFocus) {
       mobileNav.focus({ preventScroll: true });
@@ -298,6 +322,7 @@
       mobileNav.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       mobileNav.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
       body.classList.remove('uiHover');
+      setMobileNavBackground(isOpen);
     });
   }
 
@@ -314,10 +339,39 @@
   /* Overlays                                                            */
   /* ------------------------------------------------------------------ */
 
+  function isFocusableVisible(element) {
+    if (element.closest('[inert]')) return false;
+    if (element.hidden) return false;
+
+    const style = window.getComputedStyle(element);
+    if (style.visibility === 'hidden' || style.display === 'none') return false;
+
+    /* getClientRects também enxerga elementos position: fixed (como o botão voltar). */
+    return element.getClientRects().length > 0;
+  }
+
   function focusableElements(container) {
     return Array.from(
       container.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-    ).filter((element) => element.offsetParent !== null);
+    ).filter(isFocusableVisible);
+  }
+
+  /* Painéis que ficam atrás de cada diálogo de detalhe. */
+  const overlayBackgrounds = new Map();
+  if (caseOverlay && projectsOverlay) overlayBackgrounds.set(caseOverlay, projectsOverlay);
+  if (experienceDetailOverlay && experiencesOverlay) overlayBackgrounds.set(experienceDetailOverlay, experiencesOverlay);
+
+  function setOverlayBackground(overlay, isInert) {
+    const background = overlayBackgrounds.get(overlay);
+    if (!background) return;
+
+    if (isInert) {
+      background.setAttribute('inert', '');
+      background.setAttribute('aria-hidden', 'true');
+    } else {
+      background.removeAttribute('inert');
+      background.removeAttribute('aria-hidden');
+    }
   }
 
   function overlayStateClass(overlay) {
@@ -362,7 +416,9 @@
     body.classList.remove('uiHover');
 
     overlay.classList.add('is-open');
+    overlay.removeAttribute('inert');
     overlay.setAttribute('aria-hidden', 'false');
+    setOverlayBackground(overlay, true);
     body.classList.add('overlayOpen');
     body.classList.add(overlayStateClass(overlay));
 
@@ -378,31 +434,34 @@
     } else if (overlay === experienceDetailOverlay) {
       document.title = experienceDocumentTitle || 'Experiências — Arthur I. Stelzner';
     } else if (overlay === projectsOverlay) {
-      document.title = 'Projetos - Arthur I. Stelzner';
+      document.title = 'Projetos — Arthur I. Stelzner';
     } else if (caseDocumentTitle) {
       document.title = caseDocumentTitle;
     }
 
     if (focus) {
-      window.setTimeout(() => {
-        const closeButton = overlay.querySelector('.btn-back');
-        if (closeButton) closeButton.focus({ preventScroll: true });
-      }, reducedMotion.matches ? 0 : 450);
+      focusOverlayClose(overlay);
     }
   }
 
-  function closeOverlay({ restoreFocus = true } = {}) {
+  function closeOverlay({ restoreFocus = true, forceFocus = false } = {}) {
     if (!overlayCurrent) return;
-
-    closeDevModal();
 
     const overlay = overlayCurrent;
     const returnTo = overlayReturn;
     const focusTarget = overlayLastFocus;
-    const shouldRestoreFocus = restoreFocus && overlayRestoreFocus;
+    const shouldRestoreFocus = restoreFocus && (overlayRestoreFocus || forceFocus);
 
+    /* Tira o foco do diálogo antes de ocultá-lo (evita aria-hidden em ancestral focado). */
+    const active = document.activeElement;
+    if (active && overlay.contains(active) && typeof active.blur === 'function') {
+      active.blur();
+    }
+
+    setOverlayBackground(overlay, false);
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('inert', '');
 
     /* Devolve o botão clicado à inclinação de repouso. */
     clearSelectedRows();
@@ -528,8 +587,8 @@
   });
 
   document.querySelectorAll('[data-close-overlay]').forEach((button) => {
-    button.addEventListener('click', () => {
-      closeOverlay();
+    button.addEventListener('click', (event) => {
+      closeOverlay({ forceFocus: event.detail === 0 });
     });
   });
 
@@ -584,16 +643,29 @@
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
+    if (event.key === 'Tab' && mobileNav && ui && body.classList.contains('mobileNavOpen')) {
+      const focusable = focusableElements(ui);
+      if (focusable.length) {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
 
-    if (casePrivateNote && !casePrivateNote.hidden) {
-      closeDevModal();
-      if (caseLink) caseLink.focus({ preventScroll: true });
-      return;
+        if (!ui.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus();
+        } else if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     }
 
+    if (event.key !== 'Escape') return;
+
     if (overlayCurrent) {
-      closeOverlay();
+      closeOverlay({ forceFocus: true });
     } else if (mobileNav && body.classList.contains('mobileNavOpen')) {
       closeMobileNav();
       mobileNav.focus({ preventScroll: true });
@@ -605,7 +677,8 @@
   /* ------------------------------------------------------------------ */
 
   function fillCaseStudy(project) {
-    caseCurrentProject = project;
+    const plainTitle = project.name || project.title.replace('<br>', ' ');
+
     caseKicker.textContent = project.kicker;
     caseTitle.innerHTML = project.title;
     caseDescription.textContent = project.description;
@@ -613,9 +686,20 @@
     caseYear.textContent = project.year;
     caseType.textContent = project.type;
     caseStack.textContent = project.stack;
+
+    /* Projetos privados levam para um e-mail de contato em vez de um repositório inexistente. */
     caseLink.href = project.href;
-    caseLink.setAttribute('aria-label', `Ver ${project.title.replace('<br>', ' ')} no GitHub`);
-    caseDocumentTitle = `${project.title.replace('<br>', ' ')} - Arthur I. Stelzner`;
+    if (caseLinkLabel) caseLinkLabel.textContent = project.linkLabel || 'Ver no GitHub';
+    if (project.private) {
+      caseLink.removeAttribute('target');
+      caseLink.removeAttribute('rel');
+    } else {
+      caseLink.setAttribute('target', '_blank');
+      caseLink.setAttribute('rel', 'noopener');
+    }
+    if (caseLinkHint) caseLinkHint.hidden = Boolean(project.private);
+
+    caseDocumentTitle = `${plainTitle} — Arthur I. Stelzner`;
     document.title = caseDocumentTitle;
 
     if (casePhotos) {
@@ -623,52 +707,12 @@
       const photos = project.photos || [];
 
       if (photos.length) {
-        casePhotos.appendChild(createCarousel(photos, { variant: 'wide' }));
+        casePhotos.appendChild(createCarousel(photos, { variant: 'wide', label: `Fotos do projeto ${plainTitle}` }));
         casePhotos.hidden = false;
       } else {
         casePhotos.hidden = true;
       }
     }
-
-    closeDevModal();
-  }
-
-  /* Repositórios privados: o botão "Ver no GitHub" continua visível, mas em
-     vez de abrir um link que não existe, mostra um aviso de que o projeto
-     segue em desenvolvimento. */
-  let caseCurrentProject = null;
-
-  function openDevModal() {
-    if (!casePrivateNote) return;
-    casePrivateNote.hidden = false;
-    casePrivateNote.classList.add('is-open');
-
-    const closeButton = casePrivateNote.querySelector('[data-close-dev-modal]');
-    if (closeButton) closeButton.focus({ preventScroll: true });
-  }
-
-  function closeDevModal() {
-    if (!casePrivateNote) return;
-    casePrivateNote.classList.remove('is-open');
-    casePrivateNote.hidden = true;
-  }
-
-  if (caseLink) {
-    caseLink.addEventListener('click', (event) => {
-      if (!caseCurrentProject || !caseCurrentProject.private) return;
-      event.preventDefault();
-      openDevModal();
-    });
-  }
-
-  if (casePrivateNote) {
-    casePrivateNote.addEventListener('click', (event) => {
-      if (event.target === casePrivateNote) closeDevModal();
-    });
-
-    casePrivateNote.querySelectorAll('[data-close-dev-modal]').forEach((button) => {
-      button.addEventListener('click', closeDevModal);
-    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -679,11 +723,19 @@
   let carouselRefreshTimer = null;
   let carouselDragMove = null;
   let carouselDragEnd = null;
+  let carouselResetTilt = null;
+  let carouselId = 0;
 
   window.addEventListener('resize', () => {
     if (typeof carouselRefresh !== 'function') return;
     window.clearTimeout(carouselRefreshTimer);
     carouselRefreshTimer = window.setTimeout(() => carouselRefresh(), 120);
+  });
+
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches && typeof carouselResetTilt === 'function') {
+      carouselResetTilt();
+    }
   });
 
   /* O arrasto é acompanhado na janela para continuar funcionando mesmo
@@ -711,6 +763,11 @@
       const img = document.createElement('img');
       img.src = photo.src;
       img.alt = photo.alt || '';
+      if (photo.width && photo.height) {
+        img.width = photo.width;
+        img.height = photo.height;
+      }
+      img.decoding = 'async';
       img.draggable = false;
       if (position > 0) img.loading = 'lazy';
       slide.appendChild(img);
@@ -736,6 +793,7 @@
   function createCarousel(photos, options = {}) {
     const total = photos.length;
     const multiple = total > 1;
+    const label = options.label || 'Fotos';
 
     const figure = document.createElement('figure');
     figure.className = 'experience-carousel';
@@ -760,6 +818,7 @@
     let dots = [];
     let prevButton = null;
     let nextButton = null;
+    let status = null;
 
     function slideWidth() {
       return viewport.clientWidth || 1;
@@ -773,7 +832,9 @@
 
     function updateUi() {
       slides.forEach((slide, position) => {
-        slide.classList.toggle('is-active', position === index);
+        const isActive = position === index;
+        slide.classList.toggle('is-active', isActive);
+        slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
       });
 
       dots.forEach((dot, position) => {
@@ -784,15 +845,25 @@
 
       if (prevButton) prevButton.disabled = index === 0;
       if (nextButton) nextButton.disabled = index === total - 1;
+      if (status) status.textContent = `Foto ${index + 1} de ${total}`;
     }
 
     function goTo(target, animate = true) {
+      const activeBefore = document.activeElement;
       index = Math.max(0, Math.min(total - 1, target));
       setOffset(-index * slideWidth(), animate);
       updateUi();
+
+      /* Ao chegar ao fim, a seta é desabilitada; o foco passa para o carrossel em vez de cair no body. */
+      if ((activeBefore === prevButton && prevButton && prevButton.disabled) ||
+          (activeBefore === nextButton && nextButton && nextButton.disabled)) {
+        viewport.focus({ preventScroll: true });
+      }
     }
 
     if (multiple) {
+      const helpId = `carousel-help-${++carouselId}`;
+
       prevButton = document.createElement('button');
       prevButton.type = 'button';
       prevButton.className = 'carousel-nav carousel-nav--prev';
@@ -827,8 +898,22 @@
       bar.appendChild(dotsWrap);
       figure.appendChild(bar);
 
+      const help = document.createElement('span');
+      help.className = 'sr-only';
+      help.id = helpId;
+      help.textContent = 'Use as setas esquerda e direita para navegar entre as fotos.';
+      figure.appendChild(help);
+
+      status = document.createElement('span');
+      status.className = 'sr-only';
+      status.setAttribute('role', 'status');
+      figure.appendChild(status);
+
       viewport.tabIndex = 0;
+      viewport.setAttribute('role', 'region');
       viewport.setAttribute('aria-roledescription', 'carrossel');
+      viewport.setAttribute('aria-label', label);
+      viewport.setAttribute('aria-describedby', helpId);
       viewport.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
@@ -865,6 +950,7 @@
     });
 
     function onPointerMove(event) {
+      if (!viewport.isConnected) return;
       if (!drag || event.pointerId !== drag.pointerId) return;
 
       const dx = event.clientX - drag.startX;
@@ -873,6 +959,14 @@
       if (!drag.axis) {
         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
         drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+
+        if (drag.axis === 'x') {
+          try {
+            viewport.setPointerCapture(event.pointerId);
+          } catch (error) {
+            /* alguns navegadores não permitem captura: os listeners da janela seguem cobrindo */
+          }
+        }
       }
 
       if (drag.axis !== 'x') return;
@@ -886,6 +980,7 @@
     }
 
     function onPointerUp(event) {
+      if (!viewport.isConnected) return;
       if (!drag || event.pointerId !== drag.pointerId) return;
 
       const moved = drag.moved;
@@ -938,6 +1033,8 @@
       viewport.style.setProperty('--photo-tilt-x', '0deg');
     }
 
+    carouselResetTilt = resetTilt;
+
     viewport.addEventListener('pointerdown', (event) => {
       if (reducedMotion.matches) return;
       if (event.pointerType === 'mouse') return;
@@ -971,13 +1068,20 @@
     });
 
     viewport.addEventListener('pointerup', (event) => {
-      if (event.pointerType === 'mouse') return;
+      if (event.pointerType === 'mouse') {
+        /* Se o arrasto capturou o ponteiro, o pointerleave não chega: zera a inclinação aqui. */
+        if (viewport.hasPointerCapture && viewport.hasPointerCapture(event.pointerId)) resetTilt();
+        return;
+      }
       if (event.pointerId !== tiltPointer) return;
       resetTilt();
     });
 
     viewport.addEventListener('pointercancel', (event) => {
-      if (event.pointerType === 'mouse') return;
+      if (event.pointerType === 'mouse') {
+        if (viewport.hasPointerCapture && viewport.hasPointerCapture(event.pointerId)) resetTilt();
+        return;
+      }
       if (event.pointerId !== tiltPointer) return;
       resetTilt();
     });
@@ -1011,6 +1115,8 @@
   }
 
   function fillExperienceDetail(experience) {
+    const plainTitle = experience.name || experience.title.replace('<br>', ' ');
+
     experienceKicker.textContent = experience.kicker;
     experienceTitle.innerHTML = experience.title;
     experienceRole.textContent = experience.role;
@@ -1040,13 +1146,12 @@
     const photos = experience.photos || [];
 
     if (photos.length) {
-      experiencePhotos.appendChild(createCarousel(photos));
+      experiencePhotos.appendChild(createCarousel(photos, { label: `Fotos — ${plainTitle}` }));
       experiencePhotos.hidden = false;
     } else {
       experiencePhotos.hidden = true;
     }
 
-    const plainTitle = experience.title.replace('<br>', ' ');
     experienceDocumentTitle = `${plainTitle} — Arthur I. Stelzner`;
     document.title = experienceDocumentTitle;
   }
@@ -1169,10 +1274,16 @@
   }
 
   if (colorMode) {
-    setTheme(themes.find((theme) => themeRoot.classList.contains(theme)) || 'night-mode');
+    /* A leitura do tema salvo não deve gravar nada: só o clique do usuário persiste. */
+    setTheme(themes.find((theme) => themeRoot.classList.contains(theme)) || 'night-mode', { persist: false });
 
     colorMode.addEventListener('click', () => {
-      setTheme(themeRoot.classList.contains('night-mode') ? 'light-mode' : 'night-mode');
+      const nextTheme = themeRoot.classList.contains('night-mode') ? 'light-mode' : 'night-mode';
+      setTheme(nextTheme);
+
+      if (themeStatus) {
+        themeStatus.textContent = nextTheme === 'light-mode' ? 'Tema claro ativado.' : 'Tema escuro ativado.';
+      }
     });
   }
 

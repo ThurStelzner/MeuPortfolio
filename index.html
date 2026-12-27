@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5">
-  <meta name="description" content="Portfólio de Arthur I. Stelzner — desenvolvedor full stack, criando experiências digitais com personalidade e precisão.">
+  <meta name="author" content="Arthur Iantas Stelzner">
+  <meta name="description" content="Portfólio de Arthur I. Stelzner, desenvolvedor web — projetos com PHP/Laravel, Python e Node.js, habilidades, experiências e contato.">
   <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://thurstelzner.github.io/MeuPortfolio/">
 
   <!-- Aplica o tema salvo antes de qualquer pintura da página -->
   <script>
@@ -25,10 +27,16 @@
       } catch (error) {}
     })();
   </script>
-  <meta property="og:title" content="Arthur I. Stelzner — Desenvolvedor Full Stack">
-  <meta property="og:description" content="Portfólio de Arthur I. Stelzner — projetos, habilidades e contato.">
+  <meta property="og:title" content="Arthur I. Stelzner — Desenvolvedor Web">
+  <meta property="og:description" content="Projetos, habilidades, experiências e contato de Arthur I. Stelzner, desenvolvedor web.">
   <meta property="og:type" content="website">
-  <title>Arthur I. Stelzner — Desenvolvedor Full Stack</title>
+  <meta property="og:url" content="https://thurstelzner.github.io/MeuPortfolio/">
+  <meta property="og:site_name" content="Arthur I. Stelzner">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Arthur I. Stelzner — Desenvolvedor Web">
+  <meta name="twitter:description" content="Projetos, habilidades, experiências e contato de Arthur I. Stelzner, desenvolvedor web.">
+  <title>Arthur I. Stelzner — Desenvolvedor Web</title>
 
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -71,7 +79,6 @@
         animation: none !important;
       }
       .ui .contact ul,
-      .ui .links li,
       .ui .social li { opacity: 1 !important; transform: none !important; }
       .mobile-nav { display: none !important; }
 
@@ -106,17 +113,46 @@
       }
     </style>
   </noscript>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://thurstelzner.github.io/MeuPortfolio/#website",
+          "url": "https://thurstelzner.github.io/MeuPortfolio/",
+          "name": "Arthur I. Stelzner — Portfólio",
+          "inLanguage": "pt-BR",
+          "author": { "@id": "https://thurstelzner.github.io/MeuPortfolio/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://thurstelzner.github.io/MeuPortfolio/#person",
+          "name": "Arthur Iantas Stelzner",
+          "alternateName": "Arthur I. Stelzner",
+          "url": "https://thurstelzner.github.io/MeuPortfolio/",
+          "jobTitle": "Desenvolvedor Web",
+          "knowsAbout": ["PHP", "Laravel", "Python", "JavaScript", "TypeScript", "Node.js", "MySQL", "Docker", "Git"],
+          "sameAs": [
+            "https://github.com/ThurStelzner",
+            "https://www.linkedin.com/in/arthur-iantas-stelzner-867a392b5"
+          ]
+        }
+      ]
+    }
+  </script>
 </head>
 <body class="home-page loading">
 
   <div class="curtain" aria-hidden="true"></div>
 
   <header class="ui">
-    <a class="logo" href="#" aria-label="Arthur I. Stelzner — início" data-close-overlays>
+    <a class="logo" href="#" data-close-overlays>
       <span class="slideUp"><span>Arthur</span></span>
       <span class="slideUp"><span>I.</span></span>
       <span class="slideUp"><span>Stelzner</span></span>
-      <span class="logo-role" aria-hidden="true">Desenvolvedor Full Stack</span>
+      <span class="logo-role">Desenvolvedor Web</span>
+      <span class="sr-only"> — início</span>
     </a>
 
     <button class="mobile-nav" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
@@ -127,7 +163,7 @@
       <div class="left">
         <div class="contact">
           <ul>
-            <li>Desenvolvedor Full Stack</li>
+            <li>Desenvolvedor Web</li>
             <li class="email"><a href="mailto:arthurstelzner@gmail.com"><strong>arthurstelzner@gmail.com</strong></a></li>
           </ul>
         </div>
@@ -137,9 +173,9 @@
       <div class="right">
         <nav class="social" aria-label="Redes sociais">
           <ul>
-            <li><a href="https://github.com/ThurStelzner?tab=repositories" target="_blank" rel="noopener"><span>01</span> <strong>github</strong></a></li>
-            <li><a href="https://www.linkedin.com/in/arthur-iantas-stelzner-867a392b5" target="_blank" rel="noopener"><span>02</span> <strong>linkedin</strong></a></li>
-            <li><a href="https://wa.me/47997092604" target="_blank" rel="noopener"><span>03</span> <strong>whatsapp</strong></a></li>
+            <li><a href="https://github.com/ThurStelzner?tab=repositories" target="_blank" rel="noopener"><span aria-hidden="true">01</span> <strong>github</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://www.linkedin.com/in/arthur-iantas-stelzner-867a392b5" target="_blank" rel="noopener"><span aria-hidden="true">02</span> <strong>linkedin</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://wa.me/5547997092604" target="_blank" rel="noopener"><span aria-hidden="true">03</span> <strong>whatsapp</strong><span class="sr-only"> (abre em nova aba)</span></a></li>
           </ul>
         </nav>
 
@@ -158,42 +194,48 @@
             </svg>
           </span>
         </button>
+        <span class="sr-only" role="status" data-theme-status></span>
       </div>
 
       <div class="copyright">© 2026 Arthur I. Stelzner. Todos os direitos reservados.</div>
     </div>
   </header>
 
-  <p class="home-tagline">Desenvolvo aplicações web completas, da arquitetura de dados à interface do usuário.</p>
+  <main class="home-main">
+    <h1 class="sr-only">Arthur I. Stelzner — Desenvolvedor Web</h1>
+    <p class="home-tagline">Desenvolvo aplicações web com PHP/Laravel, Python e Node.js, do banco de dados à interface.</p>
 
-  <div class="stagePerspective parallaxPerspective">
-    <div class="stageContainer">
-      <main class="stage">
-        <ul class="projects" aria-label="Navegação principal">
-          <li class="projectsLi">
-            <div class="projectContainer">
-              <a href="sobre.html" data-info="01 — perfil" data-year="01">Sobre</a>
-            </div>
-          </li>
-          <li class="projectsLi">
-            <div class="projectContainer">
-              <a href="projetos.html" data-info="02 — trabalhos" data-year="02">Projetos</a>
-            </div>
-          </li>
-          <li class="projectsLi projectsLi--wide">
-            <div class="projectContainer">
-              <a href="habilidades.html" data-info="03 — técnico" data-year="03">Habilidades</a>
-            </div>
-          </li>
-          <li class="projectsLi projectsLi--compact">
-            <div class="projectContainer">
-              <a href="experiencias.html" data-info="04 — eventos" data-year="04">Experiências</a>
-            </div>
-          </li>
-        </ul>
-      </main>
+    <div class="stagePerspective parallaxPerspective">
+      <div class="stageContainer">
+        <div class="stage">
+          <nav class="projects-nav" aria-label="Navegação principal">
+            <ul class="projects">
+              <li class="projectsLi">
+                <div class="projectContainer">
+                  <a href="sobre.html" data-info="01 — perfil" data-year="01">Sobre</a>
+                </div>
+              </li>
+              <li class="projectsLi">
+                <div class="projectContainer">
+                  <a href="projetos.html" data-info="02 — projetos" data-year="02">Projetos</a>
+                </div>
+              </li>
+              <li class="projectsLi projectsLi--wide">
+                <div class="projectContainer">
+                  <a href="habilidades.html" data-info="03 — stack" data-year="03">Habilidades</a>
+                </div>
+              </li>
+              <li class="projectsLi projectsLi--compact">
+                <div class="projectContainer">
+                  <a href="experiencias.html" data-info="04 — experiências" data-year="04">Experiências</a>
+                </div>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
     </div>
-  </div>
+  </main>
 
   <script src="js/app.js"></script>
 </body>
